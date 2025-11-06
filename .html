@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Quer continuar?</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(180deg,#f0f8ff,#d9eaff);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+  }
+
+  h1 {
+    color: #333;
+    margin-bottom: 30px;
+  }
+
+  .btn {
+    font-size: 18px;
+    padding: 12px 30px;
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  #sim {
+    background-color: #007bff;
+    color: white;
+  }
+
+  #nao {
+    background-color: #ff4d4d;
+    color: white;
+    position: absolute;
+  }
+</style>
+</head>
+<body>
+  <h1>Você é viado?</h1>
+  <button id="sim" class="btn">Sim</button>
+  <button id="nao" class="btn">Não</button>
+
+<script>
+  const btnSim = document.getElementById("sim");
+  const btnNao = document.getElementById("nao");
+
+  // Quando clicar em "Sim" -> vai para a próxima página
+  btnSim.addEventListener("click", () => {
+    window.location.href = "pagina2.html";
+  });
+
+  // Quando tentar clicar em "Não", ele foge
+  btnNao.addEventListener("mouseenter", () => {
+    const larguraJanela = window.innerWidth;
+    const alturaJanela = window.innerHeight;
+    const btnLargura = btnNao.offsetWidth;
+    const btnAltura = btnNao.offsetHeight;
+
+    const novaEsq = Math.random() * (larguraJanela - btnLargura);
+    const novoTopo = Math.random() * (alturaJanela - btnAltura);
+
+    btnNao.style.left = novaEsq + "px";
+    btnNao.style.top = novoTopo + "px";
+  });
+</script>
+</body>
+</html>
